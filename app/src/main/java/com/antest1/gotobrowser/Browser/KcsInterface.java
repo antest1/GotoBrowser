@@ -32,10 +32,10 @@ import static com.antest1.gotobrowser.ContentProvider.KcaPacketStore.PACKETSTORE
 public class KcsInterface {
     // ooi.moe keys its app-only layout on this name (window.GotoBrowser), so it must not change.
     public static final String GOTO_ANDROID = "GotoBrowser";
-    // Responses go to kcs_xhr_intercept; a kcsapi call that fails (no network, timeout, HTTP error)
-    // goes to kcs_axios_error. The error branch hooks axios itself, so it does not depend on how
+    // Responses go to kcs_xhr_intercept, with their Date header (Kcanotify uses it as the server
+    // time); a kcsapi call that fails (no network, timeout, HTTP error) goes to kcs_axios_error. The error branch hooks axios itself, so it does not depend on how
     // main.js is obfuscated.
-    public static final String AXIOS_INTERCEPT_SCRIPT = "axios.interceptors.response.use(function(response){if(response.config.url.includes(\"kcsapi\")){var url=response.config.url;var request=response.config.data;var host=window.location.hostname;var data=response.data;GotoBrowser.kcs_xhr_intercept(host,url,request,data);}return response;},function(error){try{var c=error&&error.config;if(c&&c.url&&c.url.includes(\"kcsapi\")){var r=error.response;GotoBrowser.kcs_axios_error(window.location.hostname,c.url,r?r.status:0,String(error.code||\"\"),String(error.message||\"\"));}}catch(e){}return Promise.reject(error);});";
+    public static final String AXIOS_INTERCEPT_SCRIPT = "axios.interceptors.response.use(function(response){if(response.config.url.includes(\"kcsapi\")){var url=response.config.url;var request=response.config.data;var host=window.location.hostname;var data=response.data;var date=\"\";try{var h=response.headers;date=String((h&&(h.date||(h.get&&h.get(\"date\"))))||\"\");}catch(e){}GotoBrowser.kcs_xhr_intercept(host,url,request,data,date);}return response;},function(error){try{var c=error&&error.config;if(c&&c.url&&c.url.includes(\"kcsapi\")){var r=error.response;GotoBrowser.kcs_axios_error(window.location.hostname,c.url,r?r.status:0,String(error.code||\"\"),String(error.message||\"\"));}}catch(e){}return Promise.reject(error);});";
     // Holds kcsapi requests while the page is hidden and sends them once it is visible again.
     // A request started in the background can fail (cached app freezer, Android 15 background
     // network restriction) and the game shows a connection error. The request is only delayed,
@@ -73,11 +73,11 @@ public class KcsInterface {
     }
 
     @JavascriptInterface
-    public void kcs_xhr_intercept(String host, String url, String requestHeader, String responseRaw) {
+    public void kcs_xhr_intercept(String host, String url, String requestHeader, String responseRaw, String serverDate) {
         if (isGameHost(host)) {
             if (url.contains("kcsapi") && responseRaw.contains("svdata=")) {
                 Log.e("GOTO-XHR", host + " " + url + " - " + isDevtoolsEnabled());
-                handler.post(() -> processXHR(url, requestHeader, responseRaw));
+                handler.post(() -> processXHR(url, requestHeader, responseRaw, serverDate));
             }
         }
     }
@@ -106,7 +106,7 @@ public class KcsInterface {
         return ChsApiMerger.getApiTableJson(activity.getApplicationContext(), tableName);
     }
 
-    public void processXHR(String url, String request, String response) {
+    public void processXHR(String url, String request, String response, String serverDate) {
         try {
             response = response.replace("svdata=", "");
             Log.e("GOTO", "response: " + url);
@@ -138,7 +138,7 @@ public class KcsInterface {
             // Checked again here so that packets still queued are not sent once it is turned off.
             if (!isBroadcastMode()) return;
             try {
-                sendBroadcast(url, request, body);
+                sendBroadcast(url, request, body, serverDate);
             } catch (SQLiteException e) {
                 String text;
                 if (e instanceof SQLiteFullException) {
@@ -167,7 +167,7 @@ public class KcsInterface {
         return TextUtils.join("&", params);
     }
 
-    public void sendBroadcast(String url, String request, String response) {
+    public void sendBroadcast(String url, String request, String response, String serverDate) {
         url = url.replace("/kcsapi", "");
         request = maskApiToken(request);
         packetTable.record(url, request, response);
@@ -192,6 +192,8 @@ public class KcsInterface {
         }
         bundle.putByteArray("response", responseBytes);
         bundle.putBoolean("use_devtools", isDevtoolsEnabled());
+        // the Date header of the response, as received (e.g. "Sun, 13 Dec 2026 05:06:20 GMT")
+        if (serverDate != null && !serverDate.isEmpty()) bundle.putString("server_date", serverDate);
 
         intent.putExtras(bundle);
         Log.e("GOTO", "broadcast sent: " + url);
