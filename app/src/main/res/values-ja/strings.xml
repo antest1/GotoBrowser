@@ -116,7 +116,7 @@
     <string name="settings_mod_group_general">一般</string>
     <string name="settings_mod_group_kantai3d">Kantai3D 視覚効果</string>
     <string name="settings_mod_group_kccp">言語パッチ (KCCP)</string>
-    <string name="settings_mod_kantai3d_enable">Kantai3D v4.0</string>
+    <string name="settings_mod_kantai3d_enable">Kantai3d v5.0</string>
     <string name="settings_mod_kantai3d_summary">一部の秘書艦に3Dのような視覚効果とおける乳揺れを追加します。作者：@laplamgor</string>
     <string name="settings_mod_kantai3d_about">About Kantai3D</string>
     <string name="settings_mod_kantaien_enable">KanColle English Patch</string>
