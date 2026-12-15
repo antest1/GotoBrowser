@@ -10,15 +10,14 @@ import android.util.Log;
 import android.webkit.JavascriptInterface;
 
 import com.antest1.gotobrowser.R;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 
 import java.io.IOException;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
+
+import okhttp3.ResponseBody;
+import retrofit2.Response;
 
 import static android.content.Context.SENSOR_SERVICE;
 import static android.hardware.Sensor.TYPE_GYROSCOPE;
@@ -31,8 +30,6 @@ import static com.antest1.gotobrowser.Constants.PREF_MOD_KANTAI3D;
 import static com.antest1.gotobrowser.Helpers.KcUtils.getRetrofitAdapter;
 import static com.antest1.gotobrowser.Helpers.KcUtils.getStringFromException;
 
-import retrofit2.Call;
-
 public class K3dPatcher implements SensorEventListener {
     private SensorManager mSensorManager;
     private Sensor mGyroscope;
@@ -43,10 +40,15 @@ public class K3dPatcher implements SensorEventListener {
     private static boolean isPatcherEnabled = false;
 
     private long oldTime = 0;
-    private int rotation = ROTATION_0;
+    private volatile int rotation = ROTATION_0;
 
     public void setRotation(int rotation) {
-        this.rotation = rotation;
+        if (this.rotation != rotation) {
+            this.rotation = rotation;
+            gyroX = 0f;
+            gyroY = 0f;
+            lastEventTimestamp = 0L;
+        }
     }
 
     @JavascriptInterface
@@ -110,6 +112,7 @@ public class K3dPatcher implements SensorEventListener {
         if (mSensorManager != null) {
             mSensorManager.unregisterListener(this);
         }
+        lastEventTimestamp = 0L;
     }
 
     public void resume() {
@@ -150,51 +153,80 @@ public class K3dPatcher implements SensorEventListener {
     public void onAccuracyChanged(Sensor sensor, int accuracy) {
     }
 
+    private static final Pattern FENCE_BLOCK = Pattern.compile("(?m)^(`{3,})(regex|js)[ \\t]*\\n([\\s\\S]*?)\\n\\1[ \\t]*$");
+    private static final Pattern PLACEHOLDER = Pattern.compile("\\{\\{(\\d+)\\}\\}");
+
+    public static String applyMetadataPatches(String mainJs, String metadataMd) {
+        String contents = mainJs;
+        StringBuilder append = new StringBuilder();
+        int patchCount = 0;
+
+        String normalized = metadataMd.replace("\r\n", "\n").replace("\r", "\n");
+        for (String section : normalized.split("(?im)^(?=## (?:patch:|append\\b))")) {
+            boolean isPatch = section.regionMatches(true, 0, "## patch:", 0, 9);
+            boolean isAppend = !isPatch && section.regionMatches(true, 0, "## append", 0, 9);
+            if (!isPatch && !isAppend) continue;
+
+            String pattern = null, replacement = null;
+            Matcher block = FENCE_BLOCK.matcher(section);
+            while (block.find()) {
+                if (isAppend && "js".equals(block.group(2))) {
+                    if (append.length() > 0) append.append('\n');
+                    append.append(block.group(3));
+                } else if ("regex".equals(block.group(2)) && pattern == null) {
+                    pattern = block.group(3);
+                } else if ("js".equals(block.group(2)) && replacement == null) {
+                    replacement = block.group(3);
+                }
+            }
+            if (!isPatch || pattern == null || replacement == null) continue;
+
+            patchCount++;
+            Matcher match;
+            try {
+                match = Pattern.compile(pattern).matcher(contents);
+            } catch (PatternSyntaxException e) {
+                return null;
+            }
+            if (!match.find()) return null;
+
+            StringBuilder resolved = new StringBuilder(replacement.length());
+            Matcher ph = PLACEHOLDER.matcher(replacement);
+            int last = 0;
+            while (ph.find()) {
+                resolved.append(replacement, last, ph.start());
+                int idx = Integer.parseInt(ph.group(1));
+                if (idx <= match.groupCount() && match.group(idx) != null) {
+                    resolved.append(match.group(idx));
+                }
+                last = ph.end();
+            }
+            resolved.append(replacement, last, replacement.length());
+            contents = contents.substring(0, match.start()) + resolved + contents.substring(match.end());
+        }
+
+        if (patchCount == 0) return null;
+        return append.length() > 0 ? contents + "\n" + append : contents;
+    }
+
     public static String patchKantai3d(Context context, String main_js) {
         if (!isPatcherEnabled) {
             return main_js;
         }
 
-        Map<String, String> stringsToReplace = new LinkedHashMap<>();
-
         K3dMetadataApi downloader = getRetrofitAdapter(context, "https://cdn.jsdelivr.net/").create(K3dMetadataApi.class);
-        Call<JsonObject> response = downloader.getMetadata();
-        JsonObject metadata;
         try {
-            metadata = response.execute().body();
-        } catch (IOException e) {
-            Log.e("GOTO", getStringFromException(e));
-            return main_js;
-        }
-        JsonArray patches = metadata.getAsJsonArray("goto_patches");
-
-        for (JsonElement patch : patches) {
-            stringsToReplace.put(patch.getAsJsonObject().get("pattern").getAsString(), patch.getAsJsonObject().get("replacement").getAsString());
-        }
-
-        StringBuffer sb = new StringBuffer();
-        Matcher matcher = null;
-        for (Map.Entry<String, String> stringToReplace : stringsToReplace.entrySet()) {
-            Pattern pattern = Pattern.compile(stringToReplace.getKey());
-            // Match the next pattern using the same matcher
-            if (matcher == null) {
-                matcher = pattern.matcher(main_js);
-            } else {
-                matcher.usePattern(pattern);
-            }
-            if (matcher.find()) {
-                // Find one and only one match
-                matcher.appendReplacement(sb, stringToReplace.getValue());
-            } else {
-                // The main.js is probably updated and no longer support the 3D patch currently
-                // Immediately return the unpatched main.js
+            Response<ResponseBody> response = downloader.getMetadata().execute();
+            if (!response.isSuccessful() || response.body() == null) {
+                Log.w("GOTO", "Kantai3D metadata2.md HTTP " + response.code());
                 return main_js;
             }
-        }
-        if (matcher != null) {
-            matcher.appendTail(sb);
-            return sb.toString();
-        } else {
+            try (ResponseBody body = response.body()) {
+                String patched = applyMetadataPatches(main_js, body.string());
+                return patched != null ? patched : main_js;
+            }
+        } catch (IOException e) {
+            Log.e("GOTO", getStringFromException(e));
             return main_js;
         }
     }

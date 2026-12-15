@@ -130,7 +130,7 @@
     <string name="settings_mod_group_general">General Mods</string>
     <string name="settings_mod_group_kantai3d">Kantai3D Mod</string>
     <string name="settings_mod_group_kccp">Language Patch (KCCP)</string>
-    <string name="settings_mod_kantai3d_enable">Kantai3D v4.0</string>
+    <string name="settings_mod_kantai3d_enable">Kantai3d v5.0</string>
     <string name="settings_mod_kantai3d_summary">Add 3D-like visual effects and jiggle physics to some of your secretaries. Author: @laplamgor</string>
     <string name="settings_mod_kantai3d_about">About Kantai3D</string>
     <string name="settings_mod_kantaien_enable">KanColle English Patch</string>
