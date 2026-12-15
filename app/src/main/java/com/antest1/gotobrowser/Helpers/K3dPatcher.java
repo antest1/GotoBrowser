@@ -40,10 +40,15 @@ public class K3dPatcher implements SensorEventListener {
     private static boolean isPatcherEnabled = false;
 
     private long oldTime = 0;
-    private int rotation = ROTATION_0;
+    private volatile int rotation = ROTATION_0;
 
     public void setRotation(int rotation) {
-        this.rotation = rotation;
+        if (this.rotation != rotation) {
+            this.rotation = rotation;
+            gyroX = 0f;
+            gyroY = 0f;
+            lastEventTimestamp = 0L;
+        }
     }
 
     @JavascriptInterface
@@ -107,6 +112,7 @@ public class K3dPatcher implements SensorEventListener {
         if (mSensorManager != null) {
             mSensorManager.unregisterListener(this);
         }
+        lastEventTimestamp = 0L;
     }
 
     public void resume() {

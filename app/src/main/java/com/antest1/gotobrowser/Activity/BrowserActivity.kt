@@ -7,11 +7,13 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.drawable.ColorDrawable
+import android.hardware.display.DisplayManager
 import android.net.Uri
 import android.net.http.SslError
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.GestureDetector
 import android.view.MotionEvent
@@ -183,6 +185,22 @@ class BrowserActivity : ComponentActivity() {
     internal lateinit var pipController: PipController
     private lateinit var displayController: DisplayController
     private lateinit var gameArea: GameAreaLayout
+    private val k3dDisplayListener = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(displayId: Int) {}
+        override fun onDisplayRemoved(displayId: Int) {}
+        override fun onDisplayChanged(displayId: Int) { updateK3dRotation() }
+    }
+
+    private fun updateK3dRotation() {
+        if (!::viewModel.isInitialized) return
+        val rot = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            display?.rotation ?: Surface.ROTATION_0
+        } else {
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay.rotation
+        }
+        viewModel.k3dPatcher.setRotation(rot)
+    }
 
     val isInPictureInPictureModeState = mutableStateOf(false)
     val loadingTracker = LoadingTracker()
@@ -776,6 +794,7 @@ class BrowserActivity : ComponentActivity() {
         displayController.updateMultiwindowMargin()
         displayController.onConfigurationChanged()
         displayController.onOrientationSettled()
+        updateK3dRotation()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -800,19 +819,14 @@ class BrowserActivity : ComponentActivity() {
             refreshPromptVisible.value = false
             messageDialogs.cancelForPip()
         }
-        val rot = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            display?.rotation ?: Surface.ROTATION_0
-        } else {
-            @Suppress("DEPRECATION")
-            windowManager.defaultDisplay.rotation
-        }
-        viewModel.k3dPatcher.setRotation(rot)
+        updateK3dRotation()
         viewModel.k3dPatcher.resume()
     }
 
     override fun onPause() {
         super.onPause()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || !isInPictureInPictureMode) {
+            (getSystemService(DISPLAY_SERVICE) as? DisplayManager)?.unregisterDisplayListener(k3dDisplayListener)
             viewModel.k3dPatcher.pause()
         }
     }
@@ -825,13 +839,8 @@ class BrowserActivity : ComponentActivity() {
         sendIsFrontChanged(true)
         displayController.updateMultiwindowMargin()
         mContentView?.let { manager?.runMuteScript(it, java.lang.Boolean.TRUE == viewModel.isMuteMode.value) }
-        val rot = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            display?.rotation ?: Surface.ROTATION_0
-        } else {
-            @Suppress("DEPRECATION")
-            windowManager.defaultDisplay.rotation
-        }
-        viewModel.k3dPatcher.setRotation(rot)
+        updateK3dRotation()
+        (getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)?.registerDisplayListener(k3dDisplayListener, Handler(Looper.getMainLooper()))
         viewModel.k3dPatcher.resume()
     }
 
