@@ -92,10 +92,10 @@ PIP/多視窗相關內容請參閱<span class="link" data-move="pipmode">PIP/多
 | Kantai3D 視覺模組 | Kantai3D v4.0 | 為部分秘書艦套用 3D 效果。使用舊式渲染器時無法選擇 | 重新載入 | [@laplamgor](https://x.com/laplamgor) |
 | Kantai3D 視覺模組 | 關於Kantai3D | 開啟 [Kantai3D GitHub 頁面](https://github.com/laplamgor/kantai3d) | | |
 | 語言翻譯模組 | KanColle Language Patch (KCCP) | 為遊戲內文字套用翻譯補丁。開啟後會顯示下方選項 | 重新載入 | [@Oradimi](https://x.com/oradimi) |
-| 語言翻譯模組 | 要使用的補丁 | [KanColle English Patch](https://github.com/Oradimi/KanColle-English-Patch-KCCP)（@Oradimi）或 [KanColle Indonesia Patch](https://github.com/SLAVUSworks/KanColle-Indonesia-Patch-KCCP)（@SLAVUSworks） | 重新載入 | |
+| 語言翻譯模組 | 要使用的補丁 | [KanColle English Patch](https://github.com/Oradimi/KanColle-English-Patch-KCCP)（@Oradimi）、[KanColle Indonesia Patch](https://github.com/SLAVUSworks/KanColle-Indonesia-Patch-KCCP)（@SLAVUSworks）或 [KanColle Korean Patch](https://github.com/jungsan765-lang/KanColle-Korean-Patch-KCCP)（@jungsan765-lang） | 重新載入 | |
 | 語言翻譯模組 | 下載補丁資料 | 下載或更新所選補丁的資料。更新時盡可能只下載有變動的檔案。離開應用程式後下載仍會繼續，進度會顯示在通知中。完成後需重新整理遊戲才會生效 | 重新載入 | |
 | 語言翻譯模組 | 刪除補丁資料 | 補丁出現預期外的行為，或下載過程中發生問題時使用 | 重新載入 | |
-| 語言翻譯模組 | KanColle English/Indonesia Patch關於 | 開啟所選補丁的 GitHub 頁面 | | |
+| 語言翻譯模組 | KanColle English/Indonesia/Korean Patch關於 | 開啟所選補丁的 GitHub 頁面 | | |
 | 砍口壘漢化計劃 in Goto | 漢化 | 將遊戲內文字、UI 貼圖與字體替換為簡體中文。API 資料僅在遊戲畫面中翻譯，Kcanotify 仍會收到原始資料。無法與 KanColle Language Patch (KCCP) 同時使用，開啟其中一個時另一個會自動關閉。開啟後會顯示下方選項 | 重新載入 | [@泉浅漪](https://github.com/asaico/Kancolle_to_CHS) |
 | 砍口壘漢化計劃 in Goto | 下載與更新 | 下載漢化資料。首次下載請選擇「下載完整包 (Release Zip)」，之後選擇「增量更新」即可只下載有變更的檔案。完成後需重新整理遊戲才會生效 | 重新載入 | |
 | 砍口壘漢化計劃 in Goto | 漢化資料源 | 選擇檢查更新與增量更新時使用的下載來源：GitHub Raw、jsDelivr CDN、GHProxy Mirror 或自訂鏡像源（選擇自訂鏡像源時需填寫自訂資料源根位址）。增量更新失敗時可嘗試切換資料源。完整包一律從 GitHub Releases 下載，僅在選擇 GHProxy Mirror 時經由 GHProxy。資料來自砍口壘漢化計劃 @歸海原 | 立即 | |

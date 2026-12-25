@@ -271,6 +271,18 @@ class KccpPatchDownloaderTest {
     }
 
     @Test
+    fun eachLanguageHasItsOwnRepositoryAndFolders() {
+        // A language without its own branch in KcEnUtils would quietly share the English one.
+        val languages = KenPatcher.PatchLanguage.values().filter { it != KenPatcher.PatchLanguage.NONE }
+        val repos = languages.map(KccpPatchDownloader::repoFor)
+        assertEquals(languages.size, repos.map { it.githubPath }.toSet().size)
+        assertEquals(languages.size, repos.map { it.rootName }.toSet().size)
+        assertEquals(languages.size, repos.map { it.infoFileName }.toSet().size)
+        assertEquals(KenPatcher.PatchLanguage.KR, KenPatcher.getCurrentPatchLanguage("kccp_lang_kr"))
+        assertEquals("KR-patch.mod.json", KccpPatchDownloader.repoFor(KenPatcher.PatchLanguage.KR).infoFileName)
+    }
+
+    @Test
     fun installedCommitLivesInTheInstallFolder() {
         val repo = KccpPatchDownloader.repoFor(KenPatcher.PatchLanguage.EN)
         val layout = KccpPatchDownloader.Layout(tempFolder.root, repo)
