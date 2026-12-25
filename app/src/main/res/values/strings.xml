@@ -149,14 +149,17 @@
     <string name="patch_download_no_space">Not enough free storage to install the patch</string>
     <string name="patch_deleted">Patch deleted. Please reload the game.</string>
     <string name="settings_mod_kantaiid_about">About KanColle Indonesia Patch</string>
+    <string name="settings_mod_kantaikr_about">About KanColle Korean Patch</string>
 
     <string name="settings_mod_kccp">KanColle Language Patch (KCCP)</string>
     <string name="settings_mod_kccp_summary">Translate in-game text into other languages</string>
     <string name="settings_mod_kccp_patch_name">Language Patch to Apply</string>
     <string name="settings_mod_kccp_patch_en_summary">KanColle English Patch (Author: @Oradimi)</string>
     <string name="settings_mod_kccp_patch_id_summary">KanColle Indonesia Patch (Author: @SLAVUSworks)</string>
+    <string name="settings_mod_kccp_patch_kr_summary">KanColle Korean Patch (Author: @jungsan765-lang)</string>
     <string name="settings_mod_kccp_patch_en_link" formatted="false" translatable="false">https://github.com/Oradimi/KanColle-English-Patch-KCCP</string>
     <string name="settings_mod_kccp_patch_id_link" formatted="false" translatable="false">https://github.com/SLAVUSworks/KanColle-Indonesia-Patch-KCCP</string>
+    <string name="settings_mod_kccp_patch_kr_link" formatted="false" translatable="false">https://github.com/jungsan765-lang/KanColle-Korean-Patch-KCCP</string>
 
     <string name="settings_mod_fps_enable">FPS Rendering Mod</string>
     <string name="settings_mod_fps_summary">Use VSYNC rendering for smoother performance and better efficiency than original game.</string>
