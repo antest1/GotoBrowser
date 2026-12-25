@@ -114,7 +114,7 @@
     <string name="settings_mod_group_general">常規</string>
     <string name="settings_mod_group_kantai3d">Kantai3D 視覺模組</string>
     <string name="settings_mod_group_kccp">語言翻譯模組</string>
-    <string name="settings_mod_kantai3d_enable">Kantai3D v4.0</string>
+    <string name="settings_mod_kantai3d_enable">Kantai3d v5.0</string>
     <string name="settings_mod_kantai3d_summary">为部份秘书舰添加仿立体以及乳摇视觉效果。作者：@laplamgor</string>
     <string name="settings_mod_kantai3d_about">关于Kantai3D</string>
     <string name="settings_mod_kantaien_enable">[Beta] KanColle English Patch</string>
