@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicReference
 import java.util.zip.ZipFile
 
 /**
- * Installs and updates the KCCP language patches (EN / ID / KR) from their GitHub repositories.
+ * Installs and updates the KCCP language patches (EN / ID / KO) from their GitHub repositories.
  *
  * - Install, or whenever an incremental update is not possible: the archive of the exact
  *   latest commit is downloaded, extracted into a staging folder and swapped in.
@@ -137,7 +137,7 @@ class KccpPatchDownloader(
         private const val LEGACY_COMMIT_KEY = "commit"
 
         private val LANGUAGES = listOf(
-            KenPatcher.PatchLanguage.EN, KenPatcher.PatchLanguage.ID, KenPatcher.PatchLanguage.KR
+            KenPatcher.PatchLanguage.EN, KenPatcher.PatchLanguage.ID, KenPatcher.PatchLanguage.KO
         )
         private val COMMIT_SHA = Regex("[0-9a-f]{40}")
 

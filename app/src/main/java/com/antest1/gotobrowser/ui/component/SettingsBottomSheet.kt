@@ -1609,7 +1609,7 @@ private fun alterMethodOptions() = listOf(
 private fun kccpLanguageOptions() = listOf(
     ListOption("kccp_lang_en", "KanColle English Patch"),
     ListOption("kccp_lang_id", "KanColle Indonesia Patch"),
-    ListOption("kccp_lang_kr", "KanColle Korean Patch")
+    ListOption("kccp_lang_ko", "KanColle Korean Patch")
 )
 
 private fun connectorOptions() = listOf(

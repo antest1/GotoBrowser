@@ -15,7 +15,7 @@ import com.google.gson.JsonSyntaxException;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_EN;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_ID;
-import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_KR;
+import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_KO;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_NAME;
 
 import java.io.File;
@@ -33,7 +33,7 @@ public class KenPatcher {
         NONE,
         EN,
         ID,
-        KR,
+        KO,
     }
 
     private static PatchLanguage patchLanguage = PatchLanguage.NONE;
@@ -51,8 +51,8 @@ public class KenPatcher {
             return PatchLanguage.EN;
         } else if (PREF_MOD_KCCP_LANG_PATCH_ID.equals(pref)) {
             return PatchLanguage.ID;
-        } else if (PREF_MOD_KCCP_LANG_PATCH_KR.equals(pref)) {
-            return PatchLanguage.KR;
+        } else if (PREF_MOD_KCCP_LANG_PATCH_KO.equals(pref)) {
+            return PatchLanguage.KO;
         } else { // fallback
             return PatchLanguage.EN;
         }

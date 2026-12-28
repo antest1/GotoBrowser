@@ -50,6 +50,6 @@
     <string-array name="kccp_language_values" translatable="false">
         <item>kccp_lang_en</item>
         <item>kccp_lang_id</item>
-        <item>kccp_lang_kr</item>
+        <item>kccp_lang_ko</item>
     </string-array>
 </resources>

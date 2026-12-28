@@ -99,8 +99,8 @@ public class KcEnUtils {
             return "/patched_cache_en";
         else if (KenPatcher.getPatchLanguage() == KenPatcher.PatchLanguage.ID) {
             return "/patched_cache_id";
-        } else if (KenPatcher.getPatchLanguage() == KenPatcher.PatchLanguage.KR) {
-            return "/patched_cache_kr";
+        } else if (KenPatcher.getPatchLanguage() == KenPatcher.PatchLanguage.KO) {
+            return "/patched_cache_ko";
         }
         // fallback
         return "/patched_cache_en";
@@ -113,20 +113,20 @@ public class KcEnUtils {
 
     public static String getLanguageSymbol(KenPatcher.PatchLanguage language) {
         if (language == KenPatcher.PatchLanguage.ID) return "ID";
-        if (language == KenPatcher.PatchLanguage.KR) return "KR";
+        if (language == KenPatcher.PatchLanguage.KO) return "KO";
         return "EN"; // EN and fallback
     }
 
     public static String getGitHubNameRootPath(KenPatcher.PatchLanguage language) {
         if (language == KenPatcher.PatchLanguage.ID) return "SLAVUSworks/KanColle-Indonesia-Patch-KCCP/";
-        if (language == KenPatcher.PatchLanguage.KR) return "jungsan765-lang/KanColle-Korean-Patch-KCCP/";
+        if (language == KenPatcher.PatchLanguage.KO) return "jungsan765-lang/KanColle-Korean-Patch-KCCP/";
         return "Oradimi/KanColle-English-Patch-KCCP/"; // EN and fallback
     }
 
     /** Product name of the patch, as in the patch list of the settings sheet. */
     public static String getPatchTitle(KenPatcher.PatchLanguage language) {
         if (language == KenPatcher.PatchLanguage.ID) return "KanColle Indonesia Patch";
-        if (language == KenPatcher.PatchLanguage.KR) return "KanColle Korean Patch";
+        if (language == KenPatcher.PatchLanguage.KO) return "KanColle Korean Patch";
         return "KanColle English Patch"; // EN and fallback
     }
 
@@ -136,7 +136,7 @@ public class KcEnUtils {
 
     public static String getRootPath(KenPatcher.PatchLanguage language) {
         if (language == KenPatcher.PatchLanguage.ID) return "KanColle-Indonesia-Patch-KCCP-master/";
-        if (language == KenPatcher.PatchLanguage.KR) return "KanColle-Korean-Patch-KCCP-master/";
+        if (language == KenPatcher.PatchLanguage.KO) return "KanColle-Korean-Patch-KCCP-master/";
         return "KanColle-English-Patch-KCCP-master/"; // EN and fallback
     }
 
@@ -150,8 +150,8 @@ public class KcEnUtils {
             return "KanColle-English-Patch-KCCP-master/EN-patch";
         else if (KenPatcher.getPatchLanguage() == KenPatcher.PatchLanguage.ID) {
             return "KanColle-Indonesia-Patch-KCCP-master/ID-patch";
-        } else if (KenPatcher.getPatchLanguage() == KenPatcher.PatchLanguage.KR) {
-            return "KanColle-Korean-Patch-KCCP-master/KR-patch";
+        } else if (KenPatcher.getPatchLanguage() == KenPatcher.PatchLanguage.KO) {
+            return "KanColle-Korean-Patch-KCCP-master/KO-patch";
         }
         // fallback
         return "KanColle-English-Patch-KCCP-master/EN-patch";

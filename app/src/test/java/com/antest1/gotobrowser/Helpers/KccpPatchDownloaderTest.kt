@@ -278,8 +278,8 @@ class KccpPatchDownloaderTest {
         assertEquals(languages.size, repos.map { it.githubPath }.toSet().size)
         assertEquals(languages.size, repos.map { it.rootName }.toSet().size)
         assertEquals(languages.size, repos.map { it.infoFileName }.toSet().size)
-        assertEquals(KenPatcher.PatchLanguage.KR, KenPatcher.getCurrentPatchLanguage("kccp_lang_kr"))
-        assertEquals("KR-patch.mod.json", KccpPatchDownloader.repoFor(KenPatcher.PatchLanguage.KR).infoFileName)
+        assertEquals(KenPatcher.PatchLanguage.KO, KenPatcher.getCurrentPatchLanguage("kccp_lang_ko"))
+        assertEquals("KO-patch.mod.json", KccpPatchDownloader.repoFor(KenPatcher.PatchLanguage.KO).infoFileName)
     }
 
     @Test
