@@ -133,12 +133,14 @@
     <string name="patch_download_no_space">存储空间不足，无法安装补丁</string>
     <string name="patch_deleted">补丁资料已删除，请重新加载游戏。</string>
     <string name="settings_mod_kantaiid_about">KanColle Indonesia Patch关于</string>
+    <string name="settings_mod_kantaikr_about">KanColle Korean Patch关于</string>
 
     <string name="settings_mod_kccp">KanColle Language Patch (KCCP)</string>
     <string name="settings_mod_kccp_summary">将游戏界面翻译成其他语言</string>
     <string name="settings_mod_kccp_patch_name">要使用的補丁</string>
     <string name="settings_mod_kccp_patch_en_summary">KanColle English Patch (作者: @Oradimi)</string>
     <string name="settings_mod_kccp_patch_id_summary">KanColle Indonesia Patch (作者: @SLAVUSworks)</string>
+    <string name="settings_mod_kccp_patch_kr_summary">KanColle Korean Patch (作者: @jungsan765-lang)</string>
 
     <string name="settings_mod_fps_enable">FPS渲染 Mod</string>
     <string name="settings_mod_fps_summary">使用VSYNC渲染，比原版游戏更流畅且运行效率更高。</string>

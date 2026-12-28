@@ -44,10 +44,12 @@
     <string-array name="kccp_language" translatable="false">
         <item>KanColle English Patch</item>
         <item>KanColle Indonesia Patch</item>
+        <item>KanColle Korean Patch</item>
     </string-array>
 
     <string-array name="kccp_language_values" translatable="false">
         <item>kccp_lang_en</item>
         <item>kccp_lang_id</item>
+        <item>kccp_lang_kr</item>
     </string-array>
 </resources>

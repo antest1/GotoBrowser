@@ -136,12 +136,14 @@
     <string name="patch_download_no_space">패치를 설치할 저장 공간이 부족합니다</string>
     <string name="patch_deleted">패치 데이터가 삭제되었습니다. 게임을 새로고침해주세요.</string>
     <string name="settings_mod_kantaiid_about">KanColle Indonesia Patch에 대해</string>
+    <string name="settings_mod_kantaikr_about">KanColle Korean Patch에 대해</string>
 
     <string name="settings_mod_kccp">KanColle Language Patch (KCCP)</string>
     <string name="settings_mod_kccp_summary">게임 내 텍스트를 다른 언어로 번역합니다.</string>
     <string name="settings_mod_kccp_patch_name">적용할 언어 패치</string>
     <string name="settings_mod_kccp_patch_en_summary">KanColle English Patch (저자: @Oradimi)</string>
     <string name="settings_mod_kccp_patch_id_summary">KanColle Indonesia Patch (저자: @SLAVUSworks)</string>
+    <string name="settings_mod_kccp_patch_kr_summary">KanColle Korean Patch (저자: @jungsan765-lang)</string>
 
     <string name="settings_mod_fps_enable">FPS 렌더링 모드</string>
     <string name="settings_mod_fps_summary">VSYNC 렌더링을 사용하여 원본 게임보다 부드럽고 효율적으로 작동합니다.</string>

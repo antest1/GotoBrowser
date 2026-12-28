@@ -54,6 +54,7 @@ import static com.antest1.gotobrowser.Constants.PREF_LEGACY_RENDERER;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_EN;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_ID;
+import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_KR;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_NAME;
 import static com.antest1.gotobrowser.Constants.PREF_SUBTITLE_FONTSIZE;
 import static com.antest1.gotobrowser.Constants.PREF_SUBTITLE_LOCALE;
@@ -284,6 +285,8 @@ public class SettingsViewModel extends AndroidViewModel {
             return getApplication().getString(R.string.settings_mod_kccp_patch_en_summary);
         } else if (PREF_MOD_KCCP_LANG_PATCH_ID.equals(value)) {
             return getApplication().getString(R.string.settings_mod_kccp_patch_id_summary);
+        } else if (PREF_MOD_KCCP_LANG_PATCH_KR.equals(value)) {
+            return getApplication().getString(R.string.settings_mod_kccp_patch_kr_summary);
         }
         return value;
     }
@@ -374,6 +377,9 @@ public class SettingsViewModel extends AndroidViewModel {
         if (PREF_MOD_KCCP_LANG_PATCH_ID.equals(lang)) {
             setPatchGithubInfo(R.string.settings_mod_kantaiid_about,
                     context.getString(R.string.settings_mod_kccp_patch_id_link));
+        } else if (PREF_MOD_KCCP_LANG_PATCH_KR.equals(lang)) {
+            setPatchGithubInfo(R.string.settings_mod_kantaikr_about,
+                    context.getString(R.string.settings_mod_kccp_patch_kr_link));
         } else {
             setPatchGithubInfo(R.string.settings_mod_kantaien_about,
                     context.getString(R.string.settings_mod_kccp_patch_en_link));
