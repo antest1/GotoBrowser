@@ -46,6 +46,7 @@ public class Constants {
     public static final String PREF_MOD_KCCP_LANG_PATCH_EN = "kccp_lang_en";
     public static final String PREF_MOD_KCCP_LANG_PATCH_ID = "kccp_lang_id";
     public static final String PREF_MOD_KCCP_LANG_PATCH_KO = "kccp_lang_ko";
+    public static final String PREF_MOD_KCCP_LANG_PATCH_KO_OOG = "kccp_lang_ko_oog";
 
     public static final String PREF_MOD_KANTAIEN_UPDATE = "pref_mod_kantaien_update";
     public static final String PREF_MOD_KANTAIEN_DELETE = "pref_mod_kantaien_delete";

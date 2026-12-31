@@ -277,9 +277,14 @@ class KccpPatchDownloaderTest {
         val repos = languages.map(KccpPatchDownloader::repoFor)
         assertEquals(languages.size, repos.map { it.githubPath }.toSet().size)
         assertEquals(languages.size, repos.map { it.rootName }.toSet().size)
-        assertEquals(languages.size, repos.map { it.infoFileName }.toSet().size)
         assertEquals(KenPatcher.PatchLanguage.KO, KenPatcher.getCurrentPatchLanguage("kccp_lang_ko"))
         assertEquals("KO-patch.mod.json", KccpPatchDownloader.repoFor(KenPatcher.PatchLanguage.KO).infoFileName)
+        // The two Korean patches use the same names inside their repositories.
+        assertEquals(KenPatcher.PatchLanguage.KO_OOG, KenPatcher.getCurrentPatchLanguage("kccp_lang_ko_oog"))
+        val oog = KccpPatchDownloader.repoFor(KenPatcher.PatchLanguage.KO_OOG)
+        assertEquals("Krabgod/OOG-Korean-Patch-KCCP", oog.githubPath)
+        assertEquals("OOG-Korean-Patch-KCCP-master", oog.rootName)
+        assertEquals("KO-patch.mod.json", oog.infoFileName)
     }
 
     @Test

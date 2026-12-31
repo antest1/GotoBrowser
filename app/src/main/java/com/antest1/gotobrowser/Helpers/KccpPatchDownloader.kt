@@ -59,7 +59,6 @@ class KccpPatchDownloader(
 ) {
     /** Where one language's patch lives, captured when a task starts. */
     internal data class Repo(
-        val symbol: String,
         /** `owner/name` on GitHub. */
         val githubPath: String,
         /** Product name, shown on the download notification. */
@@ -137,7 +136,8 @@ class KccpPatchDownloader(
         private const val LEGACY_COMMIT_KEY = "commit"
 
         private val LANGUAGES = listOf(
-            KenPatcher.PatchLanguage.EN, KenPatcher.PatchLanguage.ID, KenPatcher.PatchLanguage.KO
+            KenPatcher.PatchLanguage.EN, KenPatcher.PatchLanguage.ID, KenPatcher.PatchLanguage.KO,
+            KenPatcher.PatchLanguage.KO_OOG
         )
         private val COMMIT_SHA = Regex("[0-9a-f]{40}")
 
@@ -166,7 +166,6 @@ class KccpPatchDownloader(
         }
 
         internal fun repoFor(language: KenPatcher.PatchLanguage) = Repo(
-            symbol = KcEnUtils.getLanguageSymbol(language),
             githubPath = KcEnUtils.getGitHubNameRootPath(language).trimEnd('/'),
             title = KcEnUtils.getPatchTitle(language),
             rootName = KcEnUtils.getRootPath(language).trimEnd('/'),
@@ -721,7 +720,7 @@ class KccpPatchDownloader(
             if (existed) Outcome.UPDATED else Outcome.INSTALLED
         } else if (!versionMatchesCommit(token, repo, base, layout)) {
             // The changes since [base] would not bring these files to [head].
-            Log.i(TAG, "Reinstalling ${repo.symbol} patch: its files are not at the recorded commit")
+            Log.i(TAG, "Reinstalling ${repo.title}: its files are not at the recorded commit")
             installArchive(token, context, repo, head, layout)
             // The patch was there before, so for the user it was updated.
             Outcome.UPDATED
@@ -736,7 +735,7 @@ class KccpPatchDownloader(
                     Outcome.UPDATED
                 }
                 is CompareResult.NeedsArchive -> {
-                    Log.i(TAG, "Reinstalling ${repo.symbol} patch: ${compare.reason}")
+                    Log.i(TAG, "Reinstalling ${repo.title}: ${compare.reason}")
                     installArchive(token, context, repo, head, layout)
                     Outcome.UPDATED
                 }
@@ -857,7 +856,7 @@ class KccpPatchDownloader(
                 throw NoSpaceException("Extraction needs $needed bytes, ${parent.usableSpace} free besides the install")
             }
             beginCommit(token, message)
-            Log.i(TAG, "Removing the current ${repo.symbol} patch to make room for the new one")
+            Log.i(TAG, "Removing the current ${repo.title} to make room for the new one")
             deleteInstall(layout)
         }
         if (parent.usableSpace < needed) {
