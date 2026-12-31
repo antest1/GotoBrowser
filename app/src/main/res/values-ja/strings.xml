@@ -136,6 +136,7 @@
     <string name="patch_deleted">パッチデータを削除しました。ゲームを再読み込みしてください。</string>
     <string name="settings_mod_kantaiid_about">KanColle Indonesia Patchについて</string>
     <string name="settings_mod_kantaiko_about">KanColle Korean Patchについて</string>
+    <string name="settings_mod_kantaiko_oog_about">OOG Korean Patchについて</string>
 
     <string name="settings_mod_kccp">KanColle Language Patch (KCCP)</string>
     <string name="settings_mod_kccp_summary">ゲーム内のテキストを他の言語に翻訳する</string>
@@ -143,6 +144,7 @@
     <string name="settings_mod_kccp_patch_en_summary">KanColle English Patch (作者: @Oradimi)</string>
     <string name="settings_mod_kccp_patch_id_summary">KanColle Indonesia Patch (作者: @SLAVUSworks)</string>
     <string name="settings_mod_kccp_patch_ko_summary">KanColle Korean Patch (作者: @jungsan765-lang)</string>
+    <string name="settings_mod_kccp_patch_ko_oog_summary">OOG Korean Patch (作者: @Krabgod)</string>
 
     <string name="settings_mod_fps_enable">FPSレンダリングモッド</string>
     <string name="settings_mod_fps_summary">VSYNCレンダリングを使用し、元ゲームより滑らかで効率的に動作させます。</string>

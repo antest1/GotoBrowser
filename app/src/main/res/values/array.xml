@@ -45,11 +45,13 @@
         <item>KanColle English Patch</item>
         <item>KanColle Indonesia Patch</item>
         <item>KanColle Korean Patch</item>
+        <item>OOG Korean Patch</item>
     </string-array>
 
     <string-array name="kccp_language_values" translatable="false">
         <item>kccp_lang_en</item>
         <item>kccp_lang_id</item>
         <item>kccp_lang_ko</item>
+        <item>kccp_lang_ko_oog</item>
     </string-array>
 </resources>

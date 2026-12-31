@@ -16,6 +16,7 @@ import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_EN;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_ID;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_KO;
+import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_KO_OOG;
 import static com.antest1.gotobrowser.Constants.PREF_MOD_KCCP_LANG_PATCH_NAME;
 
 import java.io.File;
@@ -34,6 +35,7 @@ public class KenPatcher {
         EN,
         ID,
         KO,
+        KO_OOG,
     }
 
     private static PatchLanguage patchLanguage = PatchLanguage.NONE;
@@ -53,6 +55,8 @@ public class KenPatcher {
             return PatchLanguage.ID;
         } else if (PREF_MOD_KCCP_LANG_PATCH_KO.equals(pref)) {
             return PatchLanguage.KO;
+        } else if (PREF_MOD_KCCP_LANG_PATCH_KO_OOG.equals(pref)) {
+            return PatchLanguage.KO_OOG;
         } else { // fallback
             return PatchLanguage.EN;
         }
