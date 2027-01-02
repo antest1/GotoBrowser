@@ -84,12 +84,25 @@ function Inspection_SendMessage(CommentId) {
 }
 
 function Viewer_SendMessage() {
-
-    var gameElement = document.getElementById("htmlWrap").contentWindow;
-
-    if (gameElement) {
-        gameElement.postMessage(viewerInfo.id, ConstServerInfo.Gadget);
-    }
+    var params = {};
+    params[opensocial.DataRequest.PeopleRequestFields.PROFILE_DETAILS] = [
+        "userType"
+    ];
+    var request = opensocial.newDataRequest();
+    request.add(
+        request.newFetchPersonRequest(
+            opensocial.IdSpec.PersonId.VIEWER, params), "viewer"
+    );
+    request.send(function(response) {
+        if (!response.hadError())
+        {
+            var viewer = response.get("viewer").getData();
+            var gameElement = document.getElementById("htmlWrap").contentWindow;
+            if (gameElement) {
+                gameElement.postMessage(viewer.getId(), ConstServerInfo.Gadget);
+            }
+        }
+    });
 }
 
 function Options_SendMessage(options) {
